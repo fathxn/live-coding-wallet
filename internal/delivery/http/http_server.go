@@ -9,7 +9,14 @@ import (
 func NewRouter(walletHandler *http_handler.WalletHandler) *gin.Engine {
 	r := gin.Default()
 
-	r.POST("/wallets", walletHandler.CreateWallet)
+	walletRoutes := r.Group("/wallets")
+	{
+		walletRoutes.POST("", walletHandler.CreateWallet)
+		walletRoutes.GET("/:wallet_id/balance", walletHandler.GetBalance)
+		walletRoutes.POST("/:wallet_id/deposit", walletHandler.Deposit)
+		walletRoutes.POST("/:wallet_id/withdraw", walletHandler.Withdraw)
+		walletRoutes.GET("/:wallet_id/transactions", walletHandler.GetHistory)
+	}
 
 	return r
 }

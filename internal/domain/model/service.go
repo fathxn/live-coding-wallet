@@ -1,9 +1,11 @@
 package model
 
+import "time"
+
 type ServiceConfig struct {
-	ServiceName    string `json:"service_name"`
-	ServicePort    int    `json:"service_port"`
-	ServiceTimeout int64  `json:"service_timeout"`
+	ServiceName    string        `json:"service_name"`
+	ServicePort    int           `json:"service_port"`
+	ServiceTimeout time.Duration `json:"service_timeout"`
 }
 
 type DatabaseConfig struct {

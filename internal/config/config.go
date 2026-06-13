@@ -1,10 +1,12 @@
 package config
 
 import (
-	"live-coding/internal/domain/model"
 	"log"
 	"os"
 	"strconv"
+	"time"
+
+	"live-coding/internal/domain/model"
 
 	"github.com/joho/godotenv"
 )
@@ -24,17 +26,17 @@ func LoadConfig() *Config {
 		servicePort = 8000
 	}
 
-	// timeoutStr := os.Getenv("SERVICE_TIMEOUT")
-	// serviceTimeout, err := time.ParseDuration(timeoutStr)
-	// if err != nil {
-	// 	serviceTimeout = 5 * time.Second
-	// }
+	timeoutStr := os.Getenv("SERVICE_TIMEOUT")
+	serviceTimeout, err := time.ParseDuration(timeoutStr)
+	if err != nil {
+		serviceTimeout = 5 * time.Second
+	}
 
 	return &Config{
 		Service: model.ServiceConfig{
-			ServiceName: os.Getenv("SERVICE_NAME"),
-			ServicePort: servicePort,
-			// ServiceTimeout: serviceTimeout,
+			ServiceName:    os.Getenv("SERVICE_NAME"),
+			ServicePort:    servicePort,
+			ServiceTimeout: serviceTimeout,
 		},
 		Database: model.DatabaseConfig{
 			DatabaseHost:     os.Getenv("DATABASE_HOST"),
